@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reajustes</title>
+</head>
+
+<body>
+    <h1>Reajustes no sálario</h1>
+    <form action="/resultado" method="post">
+        <label for="salario">Digite seu salario</label><br><br>
+        <input name="salario" id="salario" value="">
+        <button type="submit">Enviar</button>
+    </form>
+    <% if(retorno) { %>
+        <h2>Dados:</h2>
+    <span>Seu salario antigo: <%= retorno.SalarioAntigo %></span> <br>
+    <span>Percentual de aumento: <%= retorno.PercentualDeAumento %> porcento </span><br>
+    <span>Valor de Aumento: <%= retorno.ValorAumento %></span><br>
+    <span>Novo Salario: <%= retorno.NovoSalario %></span> <br>
+    <% } else{ %>
+        <h2>Nao temos dados</h2>
+   <% }%>
+</body>
+
+</html>
