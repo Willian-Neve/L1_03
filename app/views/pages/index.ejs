@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -8,21 +8,69 @@
 </head>
 
 <body>
-    <h1>Reajustes no sálario</h1>
+
+    <h1>Reajustes no salário</h1>
+
     <form action="/resultado" method="post">
-        <label for="salario">Digite seu salario</label><br><br>
-        <input name="salario" id="salario" value="">
+
+        <label for="salario">Digite seu salário</label>
+        <br><br>
+
+        <input
+            type="text"
+            name="salario"
+            id="salario"
+            value="<%= valores.salario %>"
+        >
+
         <button type="submit">Enviar</button>
+
     </form>
-    <% if(retorno) { %>
+
+    <% if (erros && erros.length > 0) { %>
+
+        <h2>Erros:</h2>
+
+        <ul>
+            <% erros.forEach(erro => { %>
+                <li><%= erro.msg %></li>
+            <% }) %>
+        </ul>
+
+    <% } %>
+
+
+    <% if (retorno) { %>
+
         <h2>Dados:</h2>
-    <span>Seu salario antigo: <%= retorno.SalarioAntigo %></span> <br>
-    <span>Percentual de aumento: <%= retorno.PercentualDeAumento %> porcento </span><br>
-    <span>Valor de Aumento: <%= retorno.ValorAumento %></span><br>
-    <span>Novo Salario: <%= retorno.NovoSalario %></span> <br>
-    <% } else{ %>
-        <h2>Nao temos dados</h2>
-   <% }%>
+
+        <span>
+            Seu salário antigo: <%= retorno.SalarioAntigo %>
+        </span>
+        <br>
+
+        <span>
+            Percentual de aumento:
+            <%= retorno.PercentualDeAumento %>%
+        </span>
+        <br>
+
+        <span>
+            Valor de aumento: <%= retorno.ValorAumento %>
+        </span>
+        <br>
+
+        <span>
+            Novo salário: <%= retorno.NovoSalario %>
+        </span>
+        <br>
+
+    <% } else if (!erros || erros.length === 0) { %>
+
+        <h2>Não temos dados</h2>
+
+    <% } %>
+
 </body>
 
 </html>
